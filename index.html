@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noushin Yeasmin</title>
+<meta name="description" content="Noushin Yeasmin, urban and regional planner working with remote sensing, GIS and machine learning to monitor floods, drought, heat and crops in Bangladesh.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%2710%27 fill=%27%2308090b%27/%3E%3Cpath d=%27M7 29C13 9 17 9 20 20s8 11 13-9%27 fill=%27none%27 stroke=%27%23c9b98f%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+<!-- liquid glass filters (Chromium uses them, everyone else gets frosted glass) -->
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <filter id="lens" x="0" y="0" width="92" height="92" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+    <feImage id="lensMap" x="0" y="0" width="92" height="92" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-scan"></div>
+  <div class="loader-text">
+    <span class="loader-row">Landsat 8 · Path 138 · Row 043</span>
+    <span class="loader-name">Noushin Yeasmin</span>
+    <span class="loader-pct"><b id="pct">0</b>% acquired</span>
+  </div>
+</div>
+
+<div class="cursor" aria-hidden="true"><div class="cursor-lens"><div class="cursor-glass"><span class="cursor-label"></span></div></div><div class="cursor-dot"></div></div>
+
+<header class="nav glass">
+  <a class="brand" href="#top" data-magnetic>
+    <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="M5 30 C 12 8, 16 8, 20 20 S 28 32, 35 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="10" r="3" fill="var(--hot)"/></svg>
+    <span>Noushin</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#" data-nav="home">Home</a>
+    <a href="#projects" data-nav="projects">Projects</a>
+    <a href="#papers" data-nav="papers">Papers</a>
+    <a href="#path" data-nav="path">Path</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+  <button class="btn btn-glass" data-open-folder="root" data-magnetic data-cursor="Browse">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.4l2 2h8.6A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span>Open the archive</span>
+  </button>
+</header>
+
+<nav class="mtabs glass" aria-label="Main">
+  <a href="#" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+  <a href="#projects" data-nav="projects"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Projects</span></a>
+  <a href="#papers" data-nav="papers"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Papers</span></a>
+  <button data-open-folder="root"><svg viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.4l2 2h8.6A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg><span>Files</span></button>
+  <a href="#contact" data-nav="contact"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><span>Contact</span></a>
+</nav>
+
+<aside class="orbit" aria-hidden="true">
+  <div class="orbit-track"><div class="orbit-fill"></div></div>
+  <ul class="orbit-dots"></ul>
+</aside>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" data-pal="0" data-name="Orbit">
+  <div class="hero-coords">
+    <span>24.37° N</span><span>88.60° E</span><span class="hide-sm">Rajshahi, Bangladesh</span>
+  </div>
+  <h1 class="hero-name" aria-label="Noushin Yeasmin">
+    <span class="line"><span class="word" data-split>Noushin</span></span>
+    <span class="line indent"><em class="word" data-split>Yeasmin</em></span>
+  </h1>
+  <div class="hero-card tilt">
+    <div class="hero-photo"><img src="img/hero.webp" alt="Portrait of Noushin Yeasmin" class="on" fetchpriority="high" width="792" height="790"></div>
+    <div class="hero-meta">
+      <span class="pill"><i class="live"></i>Final year, Urban &amp; Regional Planning, RUET</span>
+    </div>
+  </div>
+  <div class="hero-intro">
+    <p class="lede reveal">I read rivers, fields and cities from orbit, then walk them on foot. My work uses satellite remote sensing, GIS and machine learning to monitor floods, drought, heat and crop health in Bangladesh, checked against village surveys and focus groups.</p>
+    <div class="hero-actions reveal">
+      <a href="#projects" class="btn btn-solid" data-magnetic>See the work</a>
+      <button class="btn btn-glass" data-open-folder="root" data-magnetic data-cursor="Browse">Browse her files</button>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span>Scroll to descend</span><i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-label="Research interests">
+  <div class="marquee-track">
+    <span>Remote Sensing &amp; GIS</span><i></i><span>Sentinel · Landsat · SAR</span><i></i><span>Google Earth Engine</span><i></i><span>Crop Health &amp; Agricultural Monitoring</span><i></i><span>GeoAI &amp; Machine Learning</span><i></i><span>Climate Hazards</span><i></i><span>Environmental Monitoring</span><i></i><span>Urban Analytics &amp; Planning</span><i></i>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about band" data-pal="2" data-name="About">
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="kicker reveal">About</p>
+      <h2 class="h2" data-split>A planner who starts with the ground truth.</h2>
+      <p class="reveal">Noushin is completing a Bachelor of Urban &amp; Regional Planning at Rajshahi University of Engineering &amp; Technology with a CGPA of 3.75. She grew up in Sirajganj, on the banks of the Jamuna, and her thesis comes home to it: an <strong>Agricultural Flood Impact Vulnerability Index</strong> built on Sentinel-1 radar flood mapping, Sentinel-2 and Landsat crop health, riverbank erosion and machine learning.</p>
+      <p class="reveal">Her core work is remote sensing and GIS: pipelines in Google Earth Engine and Python that turn satellite imagery into maps of flood, heat, drought and crop condition. She is just as at home on a plastic chair in a village courtyard with a notebook, because numbers from space are only useful once they are checked against voices on the ground.</p>
+      <div class="skills reveal">
+        <div><h3>Remote sensing &amp; GIS</h3><p>Sentinel-1 SAR · Sentinel-2 · Landsat · MODIS · Google Earth Engine · ArcGIS Pro · QGIS · ENVI · DSAS</p></div>
+        <div><h3>Code</h3><p>Python (GeoPandas, Rasterio, Geemap, scikit-learn, XGBoost, PyTorch, TensorFlow) · JavaScript</p></div>
+        <div><h3>Research &amp; design</h3><p>SPSS · AMOS · Atlas.ti · AutoCAD · SketchUp · Adobe CC</p></div>
+        <div><h3>Languages</h3><p>Bangla (native) · English (full professional) · Hindi (spoken)</p></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <figure class="stack-photo p1 glass lg" data-cursor="View" data-view="1vdm9ffNEatSZUpoc8DoFE9O2zsk9rdtP">
+        <img src="img/1vdm9ffNEatSZUpoc8DoFE9O2zsk9rdtP_t.webp" alt="Noushin on the lawn in front of a campus building" loading="lazy">
+      </figure>
+      <figure class="stack-photo p2 glass lg" data-cursor="View" data-view="14T9RPzwJvjlGJW7OvoZy6RcLRKOw398H">
+        <img src="img/14T9RPzwJvjlGJW7OvoZy6RcLRKOw398H_t.webp" alt="A focus group discussion with women in Sharanjai village" loading="lazy">
+        <figcaption>Focus group, Sharanjai village</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat glass"><b data-count="11">0</b><span>Manuscripts, 9 Accepted Or Presented</span></div>
+    <div class="stat glass"><b data-count="2340">0</b><span>Survey Responses Across Seven Studies</span></div>
+    <div class="stat glass"><b data-count="48">0</b><span>Focus Group Discussions (FGDs)</span></div>
+    <div class="stat glass"><b data-count="36">0</b><span>Key Informant Interviews (KIIs)</span></div>
+    <div class="stat glass"><b data-count="60">0</b><span>Students Mentored As A Teaching Assistant</span></div>
+    <div class="stat glass"><b data-count="3.75" data-dec="2">0</b><span>CGPA Out Of 4.00</span></div>
+    <div class="stat stat-wide glass"><b>Undergraduate Research Assistant</b><span>Directorate Of Research &amp; Extension, RUET · Jul 2025 To Now</span></div>
+    <div class="stat stat-wide glass"><b>Class Representative</b><span>Urban &amp; Regional Planning Department, RUET · 31 Dec 2022 To Now</span></div>
+  </div>
+</section>
+
+<!-- FIELDWORK -->
+<section id="fieldwork" class="band fieldwork" data-pal="4">
+  <p class="kicker reveal">Fieldwork in numbers</p>
+  <h2 class="h2" data-split>Seven surveys, 48 focus groups, 36 interviews.</h2>
+  <p class="reveal sub">Primary data collected in person across Rajshahi, Sirajganj and Chapainawabganj.</p>
+  <div class="stats fw-stats">
+    <div class="stat glass"><b data-count="2340">0</b><span>Survey Responses Across Seven Studies</span></div>
+    <div class="stat glass"><b data-count="48">0</b><span>Focus Group Discussions</span></div>
+    <div class="stat glass"><b data-count="36">0</b><span>Key Informant Interviews</span></div>
+  </div>
+  <ul class="survey-list">
+    <li class="reveal"><b>385</b><span>Sirajganj, Crop Health</span></li>
+    <li class="reveal"><b>350</b><span>Barnoi River Settlements, Rajshahi</span></li>
+    <li class="reveal"><b>250</b><span>Rajshahi City Corporation, Heat Index</span></li>
+    <li class="reveal"><b>400</b><span>Rajshahi, Travel And Mobility (CMVI)</span></li>
+    <li class="reveal"><b>255</b><span>Upashahar, Socioeconomic Study</span></li>
+    <li class="reveal"><b>300</b><span>Urban Aerotropolis</span></li>
+    <li class="reveal"><b>400</b><span>Rural-Urban Nexus Project</span></li>
+  </ul>
+</section>
+
+<!-- WORK -->
+<section id="work" class="work-intro band" data-pal="0" data-name="Work">
+  <p class="kicker reveal">Selected work</p>
+  <h2 class="h2 wide" data-split>Eight projects. Every folder is open.</h2>
+  <p class="reveal sub">Each project has its own page, and every page ends with the real files behind it: maps, papers, shapefiles and field photos, exactly as they sit in her Drive.</p>
+</section>
+
+<div class="projects" id="projects"></div>
+
+<!-- FIELD STRIP -->
+<section class="field band" data-pal="4" data-name="Field">
+  <div class="field-head">
+    <div>
+      <p class="kicker reveal">In the field</p>
+      <h2 class="h2" data-split>Notebooks, courtyards, conference rooms.</h2>
+    </div>
+    <div class="strip-nav">
+      <button class="round glass" data-strip="-1" aria-label="Previous photos" data-magnetic><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <button class="round glass" data-strip="1" aria-label="Next photos" data-magnetic><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+  </div>
+  <div class="strip" tabindex="0" aria-label="Field photographs"></div>
+</section>
+
+<!-- PAPERS -->
+<section id="publications" class="papers band" data-pal="3" data-name="Papers">
+  <p class="kicker reveal">Publications &amp; manuscripts</p>
+  <h2 class="h2" data-split>Eleven manuscripts, from heat islands to quadcopters.</h2>
+  <p class="reveal sub">Click any title to jump to it on the Papers page, with a short description and the real files.</p>
+  <ol class="paper-list"></ol>
+  <div class="paper-peek glass" aria-hidden="true"><img alt=""></div>
+</section>
+
+<!-- PATH -->
+<section id="path" class="path band" data-pal="2" data-name="Path">
+  <p class="kicker reveal">Path so far</p>
+  <h2 class="h2" data-split>Where the river has run.</h2>
+  <div class="timeline">
+    <svg class="river" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true"><path id="riverPath" d="M60 0 C 10 80, 110 160, 60 250 S 10 420, 60 500 S 110 660, 60 750 S 10 900, 60 1000"/><path class="river-base" d="M60 0 C 10 80, 110 160, 60 250 S 10 420, 60 500 S 110 660, 60 750 S 10 900, 60 1000"/></svg>
+    <ol class="events"></ol>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="awards band" data-pal="1" data-name="Honours">
+  <div class="awards-grid">
+    <div>
+      <p class="kicker reveal">Recognition</p>
+      <h2 class="h2" data-split>Prizes, certificates and a few late nights.</h2>
+      <ul class="award-list"></ul>
+    </div>
+    <div class="certs" aria-label="Certificates"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact band" data-pal="0" data-name="Contact">
+  <div class="contact-card glass lg">
+    <p class="kicker">Contact</p>
+    <h2 class="contact-title" data-split>Let’s map something together.</h2>
+    <p class="sub">Open to research collaboration, graduate study and GIS work on climate, water and cities.</p>
+    <div class="contact-row">
+      <button class="btn btn-solid big" id="copyMail" data-magnetic data-cursor="Copy">
+        <span class="mail">noushinoishe12@gmail.com</span><span class="copied">Copied to clipboard</span>
+      </button>
+      <a class="btn btn-glass big" href="https://www.linkedin.com/in/noushin-yeasmin" target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a>
+    </div>
+  </div>
+  <footer class="foot">
+    <span>© 2026 Noushin Yeasmin</span>
+    <span>Backdrop: Landsat 8 OLI/TIRS, USGS, path 138, row 043, 19 March 2025, from her own GIS folder.</span>
+  </footer>
+</section>
+
+</main>
+
+<!-- PAGE VIEW -->
+<div id="view" class="view" hidden></div>
+<div class="curtain" aria-hidden="true"></div>
+
+<!-- FOLDER WINDOW (modal) -->
+<div class="fw-scrim" hidden></div>
+<div class="fw glass lg-strong" role="dialog" aria-modal="true" aria-label="File browser" hidden></div>
+
+<!-- QUICK LOOK -->
+<div class="ql" hidden role="dialog" aria-modal="true" aria-label="Preview">
+  <button class="ql-x ic" aria-label="Close preview"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="ql-nav prev ic" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <figure class="ql-fig"><img alt=""><figcaption></figcaption></figure>
+  <button class="ql-nav next ic" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+<script src="sky.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
