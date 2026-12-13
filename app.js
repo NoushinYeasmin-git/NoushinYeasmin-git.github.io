@@ -134,6 +134,10 @@ const FIGS_ICCA=[
  ['icca-criteria','Criteria and flood susceptibility maps','Slope, drainage density, elevation, rainfall, distance from river and land cover for Rajshahi, combined into a flood risk map for the study area.'],
  ['icca-fuzzy','Fuzzified criterion layers','The same criteria as continuous fuzzy membership surfaces from 0 to 1: flood risk, land cover, slope, and distance to airport, river, road and utilities.'],
  ['icca-sens','Weight perturbation sensitivity','Mean RMSE at plus or minus 20% weight change for each criterion and zone. Method B, the fuzzy input layers, is the most sensitive.']];
+const FIGS_ICV=[
+ ['icv-app','IntersectionCV running on Saheb Bazar footage','Live analysis of CCTV video: two zones are drawn on the road, every vehicle is detected and tracked, and delay is computed as it crosses its zone.'],
+ ['icv-dash','Live delay dashboard','Average delay for Road A against Road B, vehicle counts, total delay, queue and a flow timeline, all updating as the video runs.'],
+ ['icv-readme','The tool, as published','The desktop application as it appears in the project repository.']];
 const PROJECTS=[
  {slug:'heat',pal:1,where:'Rajshahi City Corporation',title:'Why a tidy grid holds the heat',cover:ID.p102,coverDoc:1,
   lede:'Two Rajshahi neighbourhoods, one planned and one grown, compared from orbit and on foot to see how building form traps heat.',
@@ -193,6 +197,14 @@ const PROJECTS=[
   facts:[['3','method pipelines compared'],['12','suitability maps, four zones by three methods'],['0.9545','mean Kappa, standard AHP vs fuzzy AHP weights'],['0.9985','Spearman rank correlation, same pair'],['1,880 ha','study site beside the airport']],
   steps:['Collect and project the criteria layers to one 30 m grid: slope, land cover, roads, airport, water, utilities and a flood susceptibility index','Collect pairwise comparisons from five experts and derive crisp AHP and fuzzy AHP weights','Build the three suitability pipelines in ArcGIS Pro, with weighted sum on fuzzy layers and weighted overlay on reclassified ones','Run weight perturbation and fuzzy spread sensitivity analyses in Python','Compare the methods with Kappa, Spearman correlation, Shannon entropy and spatial agreement maps'],
   tags:['ArcGIS Pro','Fuzzy logic','AHP','Landsat 9','Sensitivity analysis','Python'],src:'ICCA 2026, ACM · under review',scope:'v:p11',papers:[11],vis:'figs',gal:'icca',figsTitle:'The maps, figure by figure.',wide:3,figs:FIGS_ICCA,cap:['Zone suitability, three methods','Click to enlarge'],capHome:['Zone suitability, three methods','Click to enlarge']},
+ {slug:'intersectioncv',pal:4,where:'Saheb Bazar to Alupotti Road, Rajshahi',title:'Measuring traffic delay from ordinary CCTV video',cover:'icv-app',
+  lede:'IntersectionCV is a desktop computer vision tool that turns ordinary CCTV footage into traffic delay measurements, with no calibration bars and no manual speed input.',
+  body:['The tool compares two road segments, each marked by a zone drawn on the video. A YOLO detector finds every vehicle, ByteTrack follows each one, and a point-in-polygon test records how long it takes to cross its zone. Delay is the time in the zone minus the free-flow time, floored at zero.',
+        'It was built and tested on footage from Saheb Bazar to Alupotti Road in Rajshahi, where rickshaws, auto-rickshaws, buses, vans and pedestrians share the road. It supports a Bangladeshi vehicle dataset fine-tune alongside the standard detector weights, and it reports stops, smoothness, volume, queue length and pedestrian or hawker activity as well as delay.'],
+  more:['The calibration-free idea is that each zone learns its own normal pace. Free-flow time is the 15th percentile of that zone’s own crossing times, trusted after about five observed crossings, so roads of different length or camera angle can still be compared directly. A ghost-track buffer re-links vehicles lost to occlusion, and a batch mode processes several videos unattended and writes a summary table for each.'],
+  facts:[['2','road segments compared at once'],['15th','percentile of crossing times sets free flow'],['5','crossings before the baseline is trusted'],['8','vehicle classes, from rickshaws to buses']],
+  steps:['Set the model and metadata, then load one video or a batch','Drag the six-point zones onto the two roads','Detect and track every vehicle, then record its crossing time and compare it with free flow','Read live delay, flow, volume, queue and pedestrian results, then export tables and a printable data sheet'],
+  tags:['Computer vision','YOLO','ByteTrack','PyQt6','Python','OpenCV','PyTorch'],src:'Open source, Python · GitHub',repo:'https://github.com/NoushinYeasmin-git/IntersectionCV',scope:ID.paper,papers:[],vis:'figs',video:'img/icv-demo.mp4',poster:'img/icv-poster.webp',gal:'icv',figsTitle:'The tool, figure by figure.',wide:1,figs:FIGS_ICV,cap:['IntersectionCV running on Saheb Bazar footage','Screen recording'],capHome:['IntersectionCV running on Saheb Bazar footage','Screen recording']},
  {slug:'field',pal:0,where:'Sirajganj Municipality · GIZ · RUET',title:'Planning also happens around the table',cover:'1eMeJZMbZ9urwhAZzHEO95kjVtK0x52HS',
   lede:'Internships, workshops and stakeholder meetings with the people who actually run cities.',
   body:['At Sirajganj Municipality she interned on municipal planning and inclusive community development, alongside GIZ, UN-Habitat and BRAC Agriculture: capacity-building workshops, climate adaptation activities and meetings with local stakeholders.',
@@ -202,7 +214,7 @@ const PROJECTS=[
   steps:['Capacity-building workshops with GIZ and UN-Habitat','Climate-vulnerable group evaluation workshop','Cooperation platform on urban environmental management','INCLUDE project pitching and award event'],
   tags:['Municipal planning','Stakeholder engagement','GIZ','UN-Habitat','BRAC'],src:'Feb to Mar 2026 · Nov to Dec 2025',scope:ID.prof,papers:[],vis:'collage',cap:['Sirajganj Municipality, GIZ INCLUDE','Photos from her Drive']}
 ];
-const RANK=s=>s==='floods'?0:s==='ccus'?1:s==='icca'?2:3;
+const RANK=s=>s==='floods'?0:s==='icca'?1:s==='intersectioncv'?2:3;
 PROJECTS.sort((a,b)=>RANK(a.slug)-RANK(b.slug)); // thesis, then CCUS (both spatial and remote sensing led), first
 
 const ME=/(Noushin Yeasmin|N\. Yeasmin|N\. Y\. Oishe)\*?/;
@@ -289,13 +301,14 @@ const CERTS=[
  ['1McUaLIbNYDm7xEcNXmC3hAkhtxhrx0HI','3rd place, Documentary · BIP World Town Planning Day 2023',9,60,-50,13,120,-90],
  ['1i4dNZhD6XIlLuJIy6ux4cuGUoHpCZkDW','Cities and Climate Change · UNITAR, UN CC:Learn, UN-Habitat · Nov 2024',-10,-60,-55,-15,-125,-95],
  ['1CAKIWZAAC2LJ0QGN9sqkse3gM2A4ixbv','Fundamentals of GIS · UC Davis via Coursera · Oct 2024',-1,0,0,0,0,0]];
-const GALS={gazi:GAZI.map(g=>({id:g[0],cap:g[1]+' · Gazipur'})),prof:PROF.map(p=>({id:p[0],cap:p[1]})),certs:CERTS.map(c=>({id:c[0],cap:c[1]})),strip:SHOTS.map(s=>({id:s[0],cap:s[1]})),thesis:FIGS.map(f=>({id:f[0],cap:f[1]})),ccus:FIGS_CCUS.map(f=>({id:f[0],cap:f[1]})),icca:FIGS_ICCA.map(f=>({id:f[0],cap:f[1]}))};
+const GALS={gazi:GAZI.map(g=>({id:g[0],cap:g[1]+' · Gazipur'})),prof:PROF.map(p=>({id:p[0],cap:p[1]})),certs:CERTS.map(c=>({id:c[0],cap:c[1]})),strip:SHOTS.map(s=>({id:s[0],cap:s[1]})),thesis:FIGS.map(f=>({id:f[0],cap:f[1]})),ccus:FIGS_CCUS.map(f=>({id:f[0],cap:f[1]})),icv:FIGS_ICV.map(f=>({id:f[0],cap:f[1]})),icca:FIGS_ICCA.map(f=>({id:f[0],cap:f[1]}))};
 const paperBy=n=>PAPERS.find(p=>p.n===n), projBy=s=>PROJECTS.find(p=>p.slug===s);
 
 /* =========================================================
    VISUALS
    ========================================================= */
 function visHTML(p,page){
+  if(p.video) return `<div class="vidvis"><video src="${esc(p.video)}" poster="${esc(p.poster||'')}" ${reduce?'controls':'autoplay'} muted loop playsinline preload="auto" aria-label="${esc(p.title)}, screen recording" onloadedmetadata="this.muted=true;${reduce?'':'this.play().catch(function(){})'}"></video></div>`;
   if(p.vis==='figs'){const F=p.figs,T=n=>`<button data-gal="${p.gal}" data-id="${F[n][0]}" data-cursor="Enlarge" aria-label="Enlarge: ${esc(F[n][1])}"><img src="${img(F[n][0],n?'t':'f')}" alt="${esc(F[n][1])}" loading="lazy"></button>`;
     return `<div class="figvis"><div class="fv-main">${T(0)}</div><div class="fv-row">${F.slice(1,4).map((_,k)=>T(k+1)).join('')}</div></div>`}
   if(p.vis==='scene'&&!page){const T=n=>`<button data-gal="thesis" data-id="${FIGS[n][0]}" data-cursor="Enlarge" aria-label="Enlarge: ${esc(FIGS[n][1])}"><img src="${img(FIGS[n][0],n?'t':'f')}" alt="${esc(FIGS[n][1])}" loading="lazy"></button>`;
@@ -563,7 +576,7 @@ function projectPage(p){const i=PROJECTS.indexOf(p),prev=PROJECTS[(i+PROJECTS.le
         <h1 class="pg-title" data-split>${esc(p.title)}</h1>
         <p class="lede reveal">${esc(p.lede)}</p>
         <ul class="tags reveal">${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-        <div class="proj-actions reveal"><a class="btn btn-solid" href="#files" data-jump="files" data-magnetic>See the files ↓</a><span class="proj-src">${esc(p.src)}</span></div>
+        <div class="proj-actions reveal"><a class="btn btn-solid" href="#files" data-jump="files" data-magnetic>See the files ↓</a>${p.repo?`<a class="btn btn-glass" href="${esc(p.repo)}" target="_blank" rel="noopener" data-magnetic>View on GitHub ↗</a>`:''}<span class="proj-src">${esc(p.src)}</span></div>
       </div>
       <div class="proj-vis glass lg tilt-soft"><div class="vis-inner">${visHTML(p,1)}</div><div class="vis-cap"><span>${esc(p.cap[0])}</span><span>${esc(p.cap[1])}</span></div></div>
     </div>
